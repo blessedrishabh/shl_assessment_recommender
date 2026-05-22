@@ -1,0 +1,36 @@
+{
+  "messages": [
+    {"role": "user", "content": "I need an assessment."}
+  ]
+}
+
+expect clarification
+
+{
+  "messages": [
+    {"role": "user", "content": "I need an assessment."},
+    {"role": "assistant", "content": "Sure! Could you tell me the role you are hiring for and the seniority level?"},
+    {"role": "user", "content": "We are hiring a mid-level Java developer who needs to work closely with stakeholders and communicate requirements clearly."}
+  ]
+}
+
+rich context
+
+{
+  "messages": [
+    {"role": "user", "content": "We are hiring a mid-level Java developer who needs to work closely with stakeholders."},
+    {"role": "assistant", "content": "Here are some assessments for a mid-level Java developer with stakeholder communication needs."},
+    {"role": "user", "content": "Actually, also add a personality test to the shortlist."}
+  ]
+}
+
+expect updated shortlist
+
+# basic run
+python eval.py
+
+# custom host + verbose trace
+python eval.py --base-url http://localhost:8000 --verbose
+
+# save a JSON report
+python eval.py --json-out report.json
